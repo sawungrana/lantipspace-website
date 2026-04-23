@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lantipspace — a chill map app</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- DM Sans Font -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'DM Sans', sans-serif; background-color: #FAFAFA; color: #2D2D2D; }
+        .chill-shadow { box-shadow: 0 4px 40px rgba(0, 0, 0, 0.04); }
+        .chill-shadow-hover { box-shadow: 0 10px 50px rgba(0, 0, 0, 0.08); }
+        
+        /* Smooth transitions for scroll reveal */
+        .reveal { opacity: 0; transform: translateY(20px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* The image zoom transitions */
+        .mockup-img { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    </style>
+</head>
+<body class="antialiased selection:bg-gray-200 overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="max-w-4xl mx-auto px-6 py-12 flex justify-between items-center reveal active">
+        <div class="flex items-center gap-3">
+            <img src="logo.png" alt="lantipspace logo" class="h-6 w-auto" onerror="this.style.display='none'">
+            <span class="font-semibold text-xl tracking-tight"></span>
+        </div>
+        <a href="https://instagram.com/asawungrana" target="_blank" class="sound-hover text-sm text-gray-500 hover:text-black transition-colors duration-300">
+            instagram ↗
+        </a>
+    </header>
+
+    <!-- Hero -->
+    <section class="max-w-4xl mx-auto px-6 pt-20 pb-32 reveal">
+        <h1 class="text-5xl md:text-6xl font-medium tracking-tight mb-6 leading-tight">
+            making maps <br><span class="text-gray-400">shouldn't be stressful.</span>
+        </h1>
+        <p class="text-xl text-gray-500 mb-10 max-w-xl leading-relaxed">
+            it's just a spatial app. but like, a chill one. doesn't crash when you look at it funny. doesn't yell at you with errors.
+        </p>
+        <a href="https://instagram.com/asawungrana" target="_blank" class="sound-click inline-flex items-center justify-center px-6 py-3 border border-gray-300 rounded-full text-sm font-medium hover:bg-black hover:text-white hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300">
+            follow the build on instagram
+        </a>
+    </section>
+
+    <!-- Workflow / Mockups -->
+    <section class="bg-white py-32 border-t border-gray-100">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="reveal">
+                <h2 class="text-2xl font-medium mb-2">how it works.</h2>
+                <p class="text-gray-400 mb-16">(no phd in cartography required.)</p>
+            </div>
+
+            <div class="space-y-32">
+                <!-- Step 1: Data -->
+                <div class="grid md:grid-cols-2 gap-12 items-center reveal">
+                    <div>
+                        <h3 class="text-xl font-medium mb-3">1. drop it in.</h3>
+                        <p class="text-gray-500 leading-relaxed">drag your data. drop it. it just loads. no broken geometry errors ruining your day.</p>
+                    </div>
+                    <div class="group bg-gray-50 rounded-2xl aspect-[4/3] chill-shadow hover:chill-shadow-hover transition-all duration-500 flex items-center justify-center border border-gray-100 overflow-hidden cursor-crosshair relative mockup-container">
+                        <img src="data.png" alt="Data flow mockup" class="mockup-img object-cover w-full h-full opacity-90 group-hover:opacity-100">
+                    </div>
+                </div>
+
+                <!-- Step 2: Analyze -->
+                <div class="grid md:grid-cols-2 gap-12 items-center reveal">
+                    <div class="md:order-2">
+                        <h3 class="text-xl font-medium mb-3">2. connect the dots.</h3>
+                        <p class="text-gray-500 leading-relaxed">analyze stuff without writing code. just connect visual nodes. unless you want to code, then go for it.</p>
+                    </div>
+                    <div class="group bg-gray-50 rounded-2xl aspect-[4/3] chill-shadow hover:chill-shadow-hover transition-all duration-500 flex items-center justify-center border border-gray-100 overflow-hidden cursor-crosshair relative mockup-container md:order-1">
+                        <img src="analyze.png" alt="Analyze flow mockup" class="mockup-img object-cover w-full h-full opacity-90 group-hover:opacity-100">
+                    </div>
+                </div>
+
+                <!-- Step 3: Design -->
+                <div class="grid md:grid-cols-2 gap-12 items-center reveal">
+                    <div>
+                        <h3 class="text-xl font-medium mb-3">3. make it pretty.</h3>
+                        <p class="text-gray-500 leading-relaxed">zen mode. colors that actually match. no more neon green roads by default.</p>
+                    </div>
+                    <div class="group bg-gray-50 rounded-2xl aspect-[4/3] chill-shadow hover:chill-shadow-hover transition-all duration-500 flex items-center justify-center border border-gray-100 overflow-hidden cursor-crosshair relative mockup-container">
+                        <img src="design.png" alt="Design flow mockup" class="mockup-img object-cover w-full h-full opacity-90 group-hover:opacity-100">
+                    </div>
+                </div>
+
+                <!-- Step 4: Publish -->
+                <div class="grid md:grid-cols-2 gap-12 items-center reveal">
+                    <div class="md:order-2">
+                        <h3 class="text-xl font-medium mb-3">4. put it out there.</h3>
+                        <p class="text-gray-500 leading-relaxed">export it. print it. put it on the web. whatever you need, really.</p>
+                    </div>
+                    <div class="group bg-gray-50 rounded-2xl aspect-[4/3] chill-shadow hover:chill-shadow-hover transition-all duration-500 flex items-center justify-center border border-gray-100 overflow-hidden cursor-crosshair relative mockup-container md:order-1">
+                        <img src="publish.png" alt="Publish flow mockup" class="mockup-img object-cover w-full h-full opacity-90 group-hover:opacity-100">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why & Roadmap -->
+    <section class="max-w-4xl mx-auto px-6 py-32 grid md:grid-cols-2 gap-16 reveal">
+        <div>
+            <h2 class="text-xl font-medium mb-4">why am i making this?</h2>
+            <p class="text-gray-500 leading-relaxed">
+                idk, existing tools are great but they scare me a little. too many buttons. i just wanted something that feels nice, sounds nice, and doesn't make me want to throw my laptop. so i'm building it. it's coming along alright.
+            </p>
+        </div>
+        <div>
+            <h2 class="text-xl font-medium mb-4">what's next.</h2>
+            <ul class="text-gray-500 space-y-4 leading-relaxed">
+                <li><span class="text-gray-800 font-medium">soon:</span> finishing the core app. making sure duckdb and rust play nice so the map stays fast even with huge files.</li>
+                <li><span class="text-gray-800 font-medium">later:</span> windows support. maybe hooking up some ai stuff so you can just type "make it look like a dark cyberpunk map" and it actually does.</li>
+                <li><span class="text-gray-800 font-medium">someday:</span> plugins so the community can build whatever they want. templates. world peace.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="max-w-4xl mx-auto px-6 py-12 border-t border-gray-200 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-6 reveal">
+        <p class="text-sm text-gray-400">built by bapak, started in april 2026, hopefully ends in june</p>
+        <a href="https://instagram.com/asawungrana" target="_blank" class="sound-hover text-sm font-medium hover:text-gray-500 transition-colors">
+            come say hi on instagram ↗
+        </a>
+    </footer>
+
+    <!-- Scripts for Interactions & Sound -->
+    <script>
+        // --- 1. Scroll Reveal Animation ---
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100; // when to trigger
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // trigger on load
+
+        // --- 2. Hover Pan/Zoom for Mockups ---
+        const containers = document.querySelectorAll('.mockup-container');
+        
+        containers.forEach(container => {
+            const img = container.querySelector('.mockup-img');
+            
+            container.addEventListener('mousemove', (e) => {
+                // Get the dimensions and position of the container
+                const rect = container.getBoundingClientRect();
+                
+                // Calculate where the mouse is relative to the box (in percentages)
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                
+                // Set the transform origin to the mouse position and zoom in 2.5x
+                img.style.transformOrigin = `${x}% ${y}%`;
+                img.style.transform = 'scale(2.5)';
+            });
+            
+            container.addEventListener('mouseleave', () => {
+                // Reset when mouse leaves
+                img.style.transformOrigin = 'center center';
+                img.style.transform = 'scale(1)';
+            });
+        });
+
+        // --- 3. Lowkey UI Sounds (Synthesized, no files needed) ---
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playSoftPop() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.1);
+            
+            gainNode.gain.setValueAtTime(0.03, audioCtx.currentTime); // very quiet
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+            
+            osc.start(audioCtx.currentTime);
+            osc.stop(audioCtx.currentTime + 0.1);
+        }
+
+        // Attach sounds to hovers
+        document.querySelectorAll('.sound-hover, .mockup-container').forEach(el => {
+            el.addEventListener('mouseenter', playSoftPop);
+        });
+        document.querySelectorAll('.sound-click').forEach(el => {
+            el.addEventListener('mousedown', playSoftPop);
+        });
+    </script>
+</body>
+</html>
